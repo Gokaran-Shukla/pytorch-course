@@ -1,0 +1,7 @@
+# Course code (every checked block runs with these, on CPU)
+torch>=2.4
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+# Website
+mkdocs-material>=9.5

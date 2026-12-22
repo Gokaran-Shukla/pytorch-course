@@ -1,0 +1,135 @@
+site_name: PyTorch — From Tensors to Research
+site_description: An exhaustive PyTorch course from tensors and autograd to research-level models, performance, deployment and scientific machine learning, with exercises, full solutions and 100-question quizzes per chapter.
+site_author: Gokaran Shukla
+site_url: https://gokaran-shukla.github.io/pytorch-course/
+repo_url: https://github.com/Gokaran-Shukla/pytorch-course
+repo_name: Gokaran-Shukla/pytorch-course
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Gokaran Shukla — MIT License
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Syllabus & learning paths: syllabus.md
+  - How to use this course: how-to-use.md
+  - "Part I — Tensors and automatic differentiation":
+      - "1. Getting started with PyTorch": chapters/01-getting-started.md
+      - "2. Tensors I: creation, dtypes, devices, shapes and indexing": chapters/02-tensors-basics.md
+      - "3. Tensors II: broadcasting, memory layout, views, in-place operations, gather/scatter and einsum": chapters/03-tensors-advanced.md
+      - "4. Autograd I: computational graphs and gradients": chapters/04-autograd-basics.md
+      - "5. Autograd II: higher-order derivatives, torch.func and custom gradients": chapters/05-autograd-advanced.md
+      - "6. Numerics in PyTorch: precision, stability, linear algebra, FFT, randomness and sparsity": chapters/06-numerics-linalg.md
+  - "Part II — Building and training models":
+      - "7. nn.Module in depth": chapters/07-nn-module.md
+      - "8. Losses and optimizers": chapters/08-losses-optimizers.md
+      - "9. Data pipelines": chapters/09-data-pipelines.md
+      - "10. The training loop done right": chapters/10-training-loop.md
+      - "11. Initialization, normalization and regularization": chapters/11-init-norm-regularization.md
+      - "12. Debugging and profiling": chapters/12-debugging-profiling.md
+  - "Part III — Architectures":
+      - "13. Convolutional networks": chapters/13-cnns.md
+      - "14. Recurrent networks": chapters/14-rnns.md
+      - "15. Attention and transformers from scratch": chapters/15-attention-transformers.md
+      - "16. Language modelling": chapters/16-language-models.md
+      - "17. Graph neural networks": chapters/17-graph-neural-networks.md
+      - "18. Autoencoders and variational autoencoders": chapters/18-autoencoders-vaes.md
+      - "19. GANs and normalizing flows": chapters/19-gans-flows.md
+      - "20. Diffusion models and flow matching": chapters/20-diffusion-flow-matching.md
+      - "21. Self-supervised learning and fine-tuning": chapters/21-self-supervised-finetuning.md
+      - "22. Reinforcement learning in PyTorch": chapters/22-reinforcement-learning.md
+  - "Part IV — Performance, scale and deployment":
+      - "23. Performance": chapters/23-performance.md
+      - "24. Distributed training": chapters/24-distributed-training.md
+      - "25. Custom operators and extensions": chapters/25-custom-ops-extensions.md
+      - "26. Deployment": chapters/26-deployment.md
+  - "Part V — PyTorch for science and research":
+      - "27. Physics-informed neural networks and neural operators": chapters/27-physics-informed-operators.md
+      - "28. Machine-learned interatomic potentials": chapters/28-ml-interatomic-potentials.md
+      - "29. Neural quantum states and differentiable physics": chapters/29-quantum-differentiable-physics.md
+      - "30. Uncertainty and Bayesian deep learning": chapters/30-uncertainty-bayesian.md
+      - "31. Research engineering with PyTorch": chapters/31-research-engineering.md
+      - "32. Capstone projects": chapters/32-capstones.md
+  - "Quizzes (100 questions per chapter)":
+      - "All quizzes": quizzes/index.md
+      - "Quiz 1 — Getting started with PyTorch": quizzes/01-getting-started-quiz.md
+      - "Quiz 2 — Tensors I: creation, dtypes, devices, shapes and indexing": quizzes/02-tensors-basics-quiz.md
+      - "Quiz 3 — Tensors II: broadcasting, memory layout, views, in-place ope": quizzes/03-tensors-advanced-quiz.md
+      - "Quiz 4 — Autograd I: computational graphs and gradients": quizzes/04-autograd-basics-quiz.md
+      - "Quiz 5 — Autograd II: higher-order derivatives, torch.func and custom": quizzes/05-autograd-advanced-quiz.md
+      - "Quiz 6 — Numerics in PyTorch: precision, stability, linear algebra, F": quizzes/06-numerics-linalg-quiz.md
+      - "Quiz 7 — nn.Module in depth": quizzes/07-nn-module-quiz.md
+      - "Quiz 8 — Losses and optimizers": quizzes/08-losses-optimizers-quiz.md
+      - "Quiz 9 — Data pipelines": quizzes/09-data-pipelines-quiz.md
+      - "Quiz 10 — The training loop done right": quizzes/10-training-loop-quiz.md
+      - "Quiz 11 — Initialization, normalization and regularization": quizzes/11-init-norm-regularization-quiz.md
+      - "Quiz 12 — Debugging and profiling": quizzes/12-debugging-profiling-quiz.md
+      - "Quiz 13 — Convolutional networks": quizzes/13-cnns-quiz.md
+      - "Quiz 14 — Recurrent networks": quizzes/14-rnns-quiz.md
+      - "Quiz 15 — Attention and transformers from scratch": quizzes/15-attention-transformers-quiz.md
+      - "Quiz 16 — Language modelling": quizzes/16-language-models-quiz.md
+      - "Quiz 17 — Graph neural networks": quizzes/17-graph-neural-networks-quiz.md
+      - "Quiz 18 — Autoencoders and variational autoencoders": quizzes/18-autoencoders-vaes-quiz.md
+      - "Quiz 19 — GANs and normalizing flows": quizzes/19-gans-flows-quiz.md
+      - "Quiz 20 — Diffusion models and flow matching": quizzes/20-diffusion-flow-matching-quiz.md
+      - "Quiz 21 — Self-supervised learning and fine-tuning": quizzes/21-self-supervised-finetuning-quiz.md
+      - "Quiz 22 — Reinforcement learning in PyTorch": quizzes/22-reinforcement-learning-quiz.md
+      - "Quiz 23 — Performance": quizzes/23-performance-quiz.md
+      - "Quiz 24 — Distributed training": quizzes/24-distributed-training-quiz.md
+      - "Quiz 25 — Custom operators and extensions": quizzes/25-custom-ops-extensions-quiz.md
+      - "Quiz 26 — Deployment": quizzes/26-deployment-quiz.md
+      - "Quiz 27 — Physics-informed neural networks and neural operators": quizzes/27-physics-informed-operators-quiz.md
+      - "Quiz 28 — Machine-learned interatomic potentials": quizzes/28-ml-interatomic-potentials-quiz.md
+      - "Quiz 29 — Neural quantum states and differentiable physics": quizzes/29-quantum-differentiable-physics-quiz.md
+      - "Quiz 30 — Uncertainty and Bayesian deep learning": quizzes/30-uncertainty-bayesian-quiz.md
+      - "Quiz 31 — Research engineering with PyTorch": quizzes/31-research-engineering-quiz.md
+      - "Quiz 32 — Capstone projects": quizzes/32-capstones-quiz.md
+  - Appendices:
+      - "Appendix A — Tensor and nn API cheat sheet": appendices/a-tensor-api-cheatsheet.md
+      - "Appendix B — Common PyTorch errors and silent bugs": appendices/b-error-catalogue.md
+      - "Appendix C — GPUs, CUDA versions, SLURM clusters, environments and containers": appendices/c-gpu-cluster-setup.md

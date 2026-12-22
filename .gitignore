@@ -1,0 +1,7 @@
+site/
+__pycache__/
+*.pyc
+.venv/
+*.pt
+*.pth
+.ipynb_checkpoints/

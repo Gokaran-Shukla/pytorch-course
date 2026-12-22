@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "PyTorch — From Tensors to Research"
+abstract: "An exhaustive PyTorch course from tensors and autograd to research-level models, performance, distributed training, custom operators, deployment and scientific machine learning. 32 chapters in five parts plus three appendices, with runnable code, exercises with full solutions, and 100-question quizzes per chapter."
+authors:
+  - family-names: Shukla
+    given-names: Gokaran
+    orcid: "https://orcid.org/0000-0001-9332-3332"
+repository-code: "https://github.com/Gokaran-Shukla/pytorch-course"
+url: "https://gokaran-shukla.github.io/pytorch-course/"
+license: MIT
