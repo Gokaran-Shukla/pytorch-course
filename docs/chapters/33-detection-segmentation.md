@@ -16,7 +16,7 @@ Course website: [https://gokaran-shukla.github.io/pytorch-course/](https://gokar
 
 ## 33.1 From "what" to "where"
 
-A classifier answers one question about the whole picture. Four harder questions follow:
+A classifier answers one question about the whole picture. Three harder questions follow:
 
 | Task | Answer | Typical network |
 |---|---|---|
