@@ -4,15 +4,21 @@
 
 An exhaustive, self-contained PyTorch course: from your first tensor to research-level models, performance engineering, distributed training, custom kernels, deployment, and PyTorch for physics, chemistry and materials science.
 
-**32 chapters in five parts, three appendices, about 770,000 words.**
+**35 chapters in six parts, three appendices, about 780,000 words.**
 
 * **Tutorials that go to the bottom:** storage and strides, the autograd engine, optimizer state, DataLoader workers, the compiler stack, with code for every concept.
 * **About 1,200 runnable code blocks**, each executed on CPU while the course was written, each followed by a "What you should see" paragraph quoting the real output.
-* **451 exercises with full solutions**, graded ★ to ★★★, with complete code and line-by-line explanations.
-* **3,200 quiz questions, exactly 100 per chapter**, single-answer and multiple-answer on every concept, each answer explained option by option.
+* **463 exercises with full solutions**, graded ★ to ★★★, with complete code and line-by-line explanations.
+* **3,200 quiz questions, exactly 100 for each of Chapters 1 to 32**, single-answer and multiple-answer on every concept, each answer explained option by option.
 * **120 projects** and a research-frontier table in every chapter, plus **12 capstones**.
 
 ---
+
+## Twenty books, one course
+
+The course merges what twenty books and official guides teach, chapter by chapter: Stevens and others, Raschka and others, *Dive into Deep Learning*, Prince, Howard and Gugger, Goodfellow and others, Raschka's *Build a Large Language Model*, Tunstall and others, Foster, Murphy, Hamilton, Lapan, Pointer, Papa, Raff, Ayyadevara and Reddy, Rao and McMahan, White, Bekman, and the PyTorch documentation. Each chapter begins in plain words and ends with a comparison: what the books agree on, what each one adds, and where they differ. The [book map](https://gokaran-shukla.github.io/pytorch-course/book-map/) shows where their chapters are taught, and the [glossary](https://gokaran-shukla.github.io/pytorch-course/glossary/) explains the words.
+
+The texts are original. The books were used through their tables of contents, and nothing is copied from them. The sources of this layer are plain files in `course/`, added to the pages by `tools/mkbook.py`.
 
 ## Read it
 

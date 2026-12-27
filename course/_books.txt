@@ -1,0 +1,189 @@
+= dlwpt | Stevens and others | Deep Learning with PyTorch | Eli Stevens, Luca Antiga and Thomas Viehmann | 2020 | PyTorch from the inside, and a long project on lung scans. | https://www.manning.com/books/deep-learning-with-pytorch
+1 | Introducing deep learning and the PyTorch Library | 1.1 1.2
+2 | Pretrained networks | 13.10 21.7
+3 | It starts with a tensor | 2.1 2.3 2.8 3.2 3.3
+4 | Real-world data representation using tensors | 9.1 34.1
+5 | The mechanics of learning | 4.1 4.4 4.11
+6 | Using a neural network to fit the data | 7.1 1.8
+7 | Telling birds from airplanes: Learning from images | 13.7 8.2
+8 | Using convolutions to generalize | 13.2 13.8 11.7
+9 | Using PyTorch to fight cancer | 32.1
+10 | Combining data sources into a unified dataset | 9.1 9.2
+11 | Training a classification model to detect suspected tumors | 10.1 10.4
+12 | Improving training with metrics and augmentation | 9.9 10.3 11.10
+13 | Using segmentation to find suspected nodules | 33.6
+14 | End-to-end nodule analysis, and where to go next | 21.7 10.11
+15 | Deploying to production | 26.3 26.6 26.10
+= mlpt | Raschka and others | Machine Learning with PyTorch and Scikit-Learn | Sebastian Raschka, Yuxi Liu and Vahid Mirjalili | 2022 | the whole way from classical machine learning to transformers. | https://www.packtpub.com/en-us/product/machine-learning-with-pytorch-and-scikit-learn-9781801819312
+4 | Building Good Training Datasets – Data Preprocessing | 34.1
+6 | Learning Best Practices for Model Evaluation and Hyperparameter Tuning | 10.2 31.8
+11 | Implementing a Multilayer Artificial Neural Network from Scratch | 4.11
+12 | Parallelizing Neural Network Training with PyTorch | 1.7 9.2
+13 | Going Deeper – The Mechanics of PyTorch | 4.2 7.1 7.4
+14 | Classifying Images with Deep Convolutional Neural Networks | 13.2 13.7
+15 | Modeling Sequential Data Using Recurrent Neural Networks | 14.1 14.4 14.6
+16 | Transformers – Improving Natural Language Processing with Attention Mechanisms | 15.2 15.6 21.7
+17 | Generative Adversarial Networks for Synthesizing New Data | 19.2 19.3 19.5
+18 | Graph Neural Networks for Capturing Dependencies in Graph Structured Data | 17.1 17.3 17.6
+19 | Reinforcement Learning for Decision Making in Complex Environments | 22.1 22.5
+= d2l | Dive into Deep Learning | Dive into Deep Learning | Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola | 2023 | theory and runnable PyTorch code side by side. | free https://d2l.ai/
+2 | Preliminaries | 2.2 2.8 4.1
+3 | Linear Neural Networks for Regression | 4.11 1.8
+4 | Linear Neural Networks for Classification | 8.2 10.3
+5 | Multilayer Perceptrons | 11.1 11.7 11.8
+6 | Builders' Guide | 7.1 7.2 7.5
+7 | Convolutional Neural Networks | 13.1 13.2 13.5
+8 | Modern Convolutional Neural Networks | 13.4 13.8 13.9
+9 | Recurrent Neural Networks | 14.1 14.3
+10 | Modern Recurrent Neural Networks | 14.4 14.5 14.8
+11 | Attention Mechanisms and Transformers | 15.2 15.4 15.5 15.6
+12 | Optimization Algorithms | 8.4 8.5 8.6 8.9
+13 | Computational Performance | 23.3 23.8 24.4
+14 | Computer Vision | 33.1 33.2 33.6
+15 | Natural Language Processing: Pretraining | 16.3 21.6
+16 | Natural Language Processing: Applications | 21.7
+17 | Reinforcement Learning | 22.1 22.5
+18 | Gaussian Processes | 30.10
+19 | Hyperparameter Optimization | 31.8
+20 | Generative Adversarial Networks | 19.2 19.5
+21 | Recommender Systems | 34.3 34.4 34.5
+= udl | Prince, UDL | Understanding Deep Learning | Simon J. D. Prince | 2023 | the theory behind the layers, in the clearest pictures. | free https://udlbook.github.io/udlbook/
+3 | Shallow neural networks | 7.1
+5 | Loss functions | 8.1 8.2
+6 | Fitting models | 8.4 8.5 8.6
+7 | Gradients and initialization | 4.1 11.1 11.3
+8 | Measuring performance | 10.2 10.11
+9 | Regularization | 11.7 11.8 11.11
+10 | Convolutional networks | 13.2 13.6
+11 | Residual networks | 13.8 11.5
+12 | Transformers | 15.2 15.6 16.1
+13 | Graph neural networks | 17.2 17.3 17.4
+14 | Unsupervised learning | 19.1
+15 | Generative Adversarial Networks | 19.2 19.4 19.6
+16 | Normalizing flows | 19.9 19.11
+17 | Variational autoencoders | 18.4 18.5
+18 | Diffusion models | 20.1 20.2 20.7
+19 | Reinforcement learning | 22.1 22.4 22.6
+20 | Why does deep learning work? | 31.9
+= fastbook | Howard and Gugger | Deep Learning for Coders with fastai and PyTorch | Jeremy Howard and Sylvain Gugger | 2020 | working models from the first hour, theory afterwards. | free https://github.com/fastai/fastbook
+1 | Your Deep Learning Journey | 1.1
+2 | From Model to Production | 26.10 26.12
+4 | Under the Hood: Training a Digit Classifier | 4.11 1.8
+5 | Image Classification | 13.10 8.2
+6 | Other Computer Vision Problems | 33.1
+7 | Training a State-of-the-Art Model | 11.9 11.10
+8 | Collaborative Filtering Deep Dive | 34.3
+9 | Tabular Modeling Deep Dive | 34.1 34.2
+10 | NLP Deep Dive: RNNs | 14.10 21.7
+11 | Data Munging with fastai's Mid-Level API | 9.7
+12 | A Language Model from Scratch | 14.1 16.1
+13 | Convolutional Neural Networks | 13.2
+14 | ResNets | 13.8
+15 | Application Architectures Deep Dive | 33.6
+16 | The Training Process | 8.6 8.7 10.10
+17 | A Neural Net from the Foundations | 4.1 5.8 7.1
+18 | CNN Interpretation with CAM | 13.11
+19 | A fastai Learner from Scratch | 10.10
+= dl | Goodfellow and others | Deep Learning | Ian Goodfellow, Yoshua Bengio and Aaron Courville | 2016 | the standard reference for the foundations. | free https://www.deeplearningbook.org/
+4 | Numerical Computation | 6.1 6.2
+6 | Deep Feedforward Networks | 4.1 4.2
+7 | Regularization for Deep Learning | 11.7 11.8 10.6
+8 | Optimization for Training Deep Models | 8.4 8.5 8.6
+9 | Convolutional Networks | 13.1 13.3
+10 | Sequence Modeling: Recurrent and Recursive Nets | 14.1 14.3 14.4
+11 | Practical Methodology | 12.1 12.3
+14 | Autoencoders | 18.1 18.3
+17 | Monte Carlo Methods | 30.9
+20 | Deep Generative Models | 19.1 18.4
+= llm | Raschka, LLM | Build a Large Language Model (From Scratch) | Sebastian Raschka | 2024 | a complete GPT in small steps, on a laptop. | https://www.manning.com/books/build-a-large-language-model-from-scratch
+1 | Understanding large language models | 16.1
+2 | Working with text data | 16.3 16.4
+3 | Coding attention mechanisms | 15.2 15.3 15.4
+4 | Implementing a GPT model from scratch to generate text | 16.6
+5 | Pretraining on unlabeled data | 16.7 16.8
+6 | Fine-tuning for classification | 21.7
+7 | Fine-tuning to follow instructions | 21.8 21.9
+= nlpt | Tunstall and others | Natural Language Processing with Transformers | Lewis Tunstall, Leandro von Werra and Thomas Wolf | revised edition, 2022 | using and adapting ready-made transformers. | https://www.oreilly.com/library/view/natural-language-processing/9781098136789/
+1 | Hello Transformers | 15.1
+2 | Text Classification | 21.7
+3 | Transformer Anatomy | 15.2 15.6
+4 | Multilingual Named Entity Recognition | 21.7
+5 | Text Generation | 16.8
+6 | Summarization | 16.10
+7 | Question Answering | 21.7
+8 | Making Transformers Efficient in Production | 26.7 26.8 26.9
+9 | Dealing with Few to No Labels | 21.1 21.9
+10 | Training Transformers from Scratch | 16.3 16.11 24.5
+= gdl | Foster | Generative Deep Learning | David Foster | 2nd edition, 2023 | all families of generators in one friendly book. | https://www.oreilly.com/library/view/generative-deep-learning/9781098134174/
+1 | Generative Modeling | 19.1
+3 | Variational Autoencoders | 18.4 18.6
+4 | Generative Adversarial Networks | 19.2 19.5 19.6
+5 | Autoregressive Models | 16.1
+6 | Normalizing Flows | 19.9 19.10
+7 | Energy-Based Models | 20.4
+8 | Diffusion Models | 20.2 20.10
+9 | Transformers | 16.6
+11 | Music Generation | 35.5
+12 | World Models | 22.10
+13 | Multimodal Models | 20.7
+= pml2 | Murphy, Advanced Topics | Probabilistic Machine Learning: Advanced Topics | Kevin P. Murphy | 2023 | the probabilistic view of generation and uncertainty. | free https://probml.github.io/pml-book/book2.html
+10 | Variational inference | 30.5
+12 | Markov chain Monte Carlo | 30.9
+17 | Bayesian neural networks | 30.5 30.6 30.7
+18 | Gaussian processes | 30.10
+21 | Variational autoencoders | 18.6 18.7
+23 | Normalizing flows | 19.9 19.11
+25 | Diffusion models | 20.4 20.5
+26 | Generative adversarial networks | 19.6
+= grl | Hamilton | Graph Representation Learning | William L. Hamilton | 2020 | message passing explained in 150 pages. | free https://www.cs.mcgill.ca/~wlh/grl_book/
+2 | Background and Traditional Approaches | 17.5
+5 | The Graph Neural Network Model | 17.2 17.3 17.4
+6 | Graph Neural Networks in Practice | 17.6 17.11
+7 | Theoretical Motivations | 17.5
+= lapan | Lapan | Deep Reinforcement Learning Hands-On | Maxim Lapan | 3rd edition, 2024 | every important agent as PyTorch code. | https://www.packtpub.com/en-us/product/deep-reinforcement-learning-hands-on-9781835882702
+= pointer | Pointer | Programming PyTorch for Deep Learning | Ian Pointer | 2019 | a quick practical tour, with sound and debugging. | https://www.oreilly.com/library/view/programming-pytorch-for/9781492045342/
+1 | Getting Started with PyTorch | 1.3 2.1
+2 | Image Classification with PyTorch | 1.8 9.1
+3 | Convolutional Neural Networks | 13.2 13.5
+4 | Transfer Learning and Other Tricks | 13.10 11.10
+5 | Text Classification | 14.4 14.6
+6 | A Journey into Sound | 35.1 35.2 35.3
+7 | Debugging PyTorch Models | 12.6 12.8 12.9
+8 | PyTorch in Production | 26.3 26.10
+9 | PyTorch in the Wild | 11.9
+= pocket | Papa | PyTorch Pocket Reference | Joe Papa | 2021 | looking something up quickly. | https://www.oreilly.com/library/view/pytorch-pocket-reference/9781492089995/
+1 | An Introduction to PyTorch | 1.1 1.3
+2 | Tensors | 2.2 2.8 3.1
+3 | Deep Learning Development with PyTorch | 9.2 10.1 10.5
+4 | Neural Network Development Reference Designs | 13.10 19.3
+5 | Customizing PyTorch | 5.8 7.10 8.7
+6 | PyTorch Acceleration and Optimization | 23.6 24.5 26.8 31.8
+7 | Deploying PyTorch to Production | 26.3 26.6 26.10
+8 | The PyTorch Ecosystem and Additional Resources | 1.2
+= raff | Raff | Inside Deep Learning | Edward Raff | 2022 | the reasoning behind each trick, with PyTorch code. | https://www.manning.com/books/inside-deep-learning
+1 | The mechanics of learning | 4.4 1.7
+2 | Fully connected networks | 7.4 8.2
+3 | Convolutional neural networks | 13.2 13.5
+4 | Recurrent neural networks | 14.1 14.6
+5 | Modern training techniques | 8.6 8.9 31.8
+6 | Common design building blocks | 11.5 11.6 13.8
+7 | Autoencoding and self-supervision | 18.1 18.3 21.1
+8 | Object detection | 33.2 33.3 33.4
+9 | Generative adversarial networks | 19.2 19.6
+10 | Attention mechanisms | 15.2
+11 | Sequence-to-sequence | 14.8
+12 | Network design alternatives to RNNs | 15.5 15.6
+13 | Transfer learning | 13.10 21.7
+14 | Advanced building blocks | 11.9 13.9
+= mcv | Ayyadevara and Reddy | Modern Computer Vision with PyTorch | V Kishore Ayyadevara and Yeshwanth Reddy | 2nd edition, 2024 | detection, segmentation and generation of images, step by step. | https://www.packtpub.com/en-us/product/modern-computer-vision-with-pytorch-9781803231334
+= nlpr | Rao and McMahan | Natural Language Processing with PyTorch | Delip Rao and Brian McMahan | 2019 | clean code for text before the age of transformers. | https://www.oreilly.com/library/view/natural-language-processing/9781491978221/
+1 | Introduction | 4.2
+3 | Foundational Components of Neural Networks | 8.2 10.1
+4 | Feed-Forward Networks for Natural Language Processing | 9.4
+5 | Embedding Words and Types | 16.5 34.1
+6 | Sequence Modeling for Natural Language Processing | 14.1
+7 | Intermediate Sequence Modeling for Natural Language Processing | 14.4 16.2
+8 | Advanced Sequence Modeling for Natural Language Processing | 14.8 15.1
+= docs | PyTorch documentation | PyTorch documentation and tutorials | the PyTorch team | online | the last word on every function. | free https://docs.pytorch.org/tutorials/
+= bekman | Bekman | Machine Learning Engineering Open Book | Stas Bekman | online | training large models on real clusters. | free https://github.com/stas00/ml-engineering
+= dmol | White | Deep Learning for Molecules and Materials | Andrew D. White | 2022 | networks for chemistry, from tensors to equivariance. | free https://dmol.pub/

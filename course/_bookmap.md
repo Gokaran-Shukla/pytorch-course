@@ -1,0 +1,8 @@
+This course merges {books} sources on PyTorch and deep learning, books and official guides, into one path. For {mapped} of them, the chapters ({chapters} in all) are listed below. Open one to see the sections that teach its main topics here. The other {topic} are merged by topic, because they are online texts that change often, or collections used across many chapters.
+
+**Why these twenty?** *Stevens and others*, *Howard and Gugger*, *Pointer* and *Papa* teach PyTorch itself. *Raschka and others*, *Dive into Deep Learning* and *Raff* teach deep learning with it. *Prince*, *Goodfellow and others* and *Murphy* give the theory. *Raschka's* book on language models, *Tunstall and others* and *Rao and McMahan* are for text, *Ayyadevara and Reddy* for images, *Foster* for generation, *Lapan* for agents, *Hamilton* and *White* for graphs and molecules. *Bekman* and the *PyTorch documentation* cover what no printed book can keep up with.
+
+**How the merging works.** Many books treat the same topic. Here there is *one* chapter for it, and it ends with the section **Twenty books, one chapter**: what they agree on, what each one adds, and where they differ. What the books cover but this course lacked has chapters of its own: object detection and segmentation, tables and recommendations, and sound (Chapters 33 to 35).
+
+!!! note "What this page is, and what it isn't"
+    The mapping follows the tables of contents of the editions named and covers the main topics of each chapter, not every page. In another edition the numbers can differ. The text, code and exercises here are original. Nothing is copied from the books, and they remain worth reading.

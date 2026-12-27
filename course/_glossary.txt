@@ -1,0 +1,231 @@
+absolute error :: The distance between prediction and truth, without the sign.
+activation function, activation functions :: The bend after each layer. Without it a deep network would be just one matrix.
+adversarial example, adversarial examples :: An input changed so slightly that people see no difference, but the model errs.
+algorithm :: A precise recipe that a computer can follow.
+AMP, automatic mixed precision :: Using 16-bit numbers where it is safe and 32-bit ones where it isn't. Faster, and less memory.
+anchor box, anchor boxes :: A standard box that a detector shifts and stretches to fit an object.
+anomaly detection :: Finding the cases that don't fit in with the others.
+anomaly mode :: A slow debugging switch that shows which line produced the first NaN gradient.
+attention :: A layer in which each element decides for itself which other elements it listens to.
+autoencoder :: A network that squeezes its input through a narrow place and rebuilds it. What passes the narrow place is a summary.
+autograd :: The part of PyTorch that records your calculation and returns the derivatives.
+automatic differentiation :: Letting the computer work out exact derivatives of a program by following its steps.
+autoregressive :: Producing a sequence piece by piece, each one depending on those before.
+average precision :: The quality of a ranked list of finds as one number.
+backpropagation :: The chain rule applied from the output back to the input, so that all the derivatives cost about as much as one run.
+baseline :: The simple method that a new one has to beat.
+basis function, basis functions :: A fixed function of the input, used as a building block for curves.
+batch, mini-batch :: The small group of examples used for one training step.
+Bayes' theorem :: The rule for updating a belief when new evidence arrives.
+Bayesian inference :: Learning by calculating how probable each explanation is, given the data.
+Bayesian optimisation :: Choosing the next experiment with a model that knows its own uncertainty.
+benchmark :: A fixed task on which methods are compared.
+bias–variance decomposition, bias–variance :: Splitting an error into "too stiff" (bias), "too nervous" (variance) and noise.
+boosting :: Adding weak models one after the other, each one correcting the errors of the others.
+bootstrap :: Drawing new data sets from your own data, with repetition, to see how much a result fluctuates.
+bounding box, bounding boxes :: The rectangle around an object.
+broadcasting :: The rule by which NumPy stretches small arrays to fit large ones.
+buffer, buffers :: A tensor that belongs to a model but isn't trained, such as a running average.
+calibration, calibrated :: Honest probabilities: of all cases with "70 %", 70 % come true.
+chain rule :: How to differentiate a function of a function: multiply the derivatives.
+checkpoint, checkpoints :: Everything that is needed to continue a training later, saved in a file.
+classification :: Predicting a category.
+clustering :: Finding groups without being told what the groups are.
+collate function :: The function that packs single examples into a batch.
+collective communication :: Operations in which all processes take part, such as adding up a tensor over all of them.
+computational graph :: The record of which result was computed from which inputs.
+concentration inequality :: A guarantee that an average is rarely far from its expected value.
+condition number :: How strongly errors in the data are amplified in the solution.
+conditional probability :: How probable something is once you know something else.
+confidence interval :: A range calculated so that it contains the truth in, say, 95 % of all repetitions.
+conformal prediction :: A wrapper that turns any model's output into a set with guaranteed coverage.
+contrastive learning :: Learning by telling matching pairs from others.
+convex, convexity :: Bowl-shaped: any valley you find is the lowest one.
+convolution, convolutions :: Sliding a small pattern over the input and noting how well it fits at each place.
+covariance :: How strongly two quantities vary together.
+cross-entropy :: The average surprise when the model's probabilities meet the real outcomes. The usual loss for classification.
+cross-validation :: Splitting the data into parts and letting each part be the test once.
+CTC :: A loss that adds up all the ways in which a short text can be stretched over a long recording.
+CUDA :: The language and library for NVIDIA graphics cards.
+custom operator, custom operators :: Your own operation, registered so that PyTorch treats it like a built-in one.
+data leakage, leakage :: Information in the training that you won't have when it counts.
+data parallelism :: Every device has the whole model and works on its own part of the batch.
+DataLoader :: The part that fetches, shuffles and batches the data.
+Dataset :: An object that knows how many examples there are and how to get one.
+DDP, DistributedDataParallel :: One process per device, and the gradients are averaged after each backward pass.
+decision tree, decision trees :: A model made of yes/no questions.
+device, devices :: Where a tensor lives: the processor or a graphics card.
+diffusion model, diffusion models :: A generator that starts with noise and removes it step by step.
+dimensionality reduction :: Describing data by fewer numbers and keeping what matters.
+discount factor :: How much less a later reward counts than an earlier one.
+dispatcher :: The switchboard that sends each operation to the right implementation.
+distribution shift :: The world has changed since the training data were collected.
+double descent :: The test error rises, and then falls again when the model becomes much larger.
+dropout :: Switching off random units during training, so that no unit relies on a single other one.
+dtype, dtypes :: The type of the numbers in a tensor, such as 32-bit floating point.
+eager execution :: Each line runs at once, as in ordinary Python.
+early stopping :: Ending the training when the validation error no longer falls.
+eigenvalue, eigenvalues :: The factor by which a matrix stretches one of its special directions.
+eigenvector, eigenvectors :: A direction that a matrix only stretches and doesn't turn.
+einsum :: A short notation for products and sums over named axes.
+ELBO, evidence lower bound :: A quantity that can be calculated and is never larger than the log-probability of the data. Pushing it up improves the model.
+embedding, embeddings :: A list of numbers that stands for a word, an item or an image, with similar things close together.
+ensemble, ensembles :: Several models that decide together.
+entropy :: The average surprise. Large if the outcome is hard to guess.
+epoch, epochs :: One pass through all the training data.
+equivariance, equivariant :: If the input is turned, the output turns with it.
+estimator :: A rule that calculates a guess for an unknown number from data.
+expectation :: The average over all possible outcomes, weighted with their probabilities.
+exploration :: Trying something uncertain in order to learn.
+exponential moving average, EMA :: A running average that forgets the past slowly. For weights it gives a calmer model.
+feature, features :: One column of the input: a property that the model may use.
+FFT, Fourier transform :: Splitting a signal into its frequencies.
+fine-tuning :: Training a finished model a little further, on your own task.
+floating-point number, floating point :: How computers store decimal numbers: with a limited number of digits.
+flow matching :: Learning a velocity field that carries noise to data.
+forward pass :: Computing the output from the input.
+FSDP :: Splitting weights, gradients and optimizer state over several devices.
+gather, scatter :: Reading from, or writing to, places that are given by a tensor of indices.
+Gaussian distribution, Gaussian :: The bell curve.
+Gaussian process :: A distribution over functions, given by how similar neighbouring values are.
+generalisation :: Being right about cases that weren't in the training.
+generative model, generative models :: A model that can invent new examples.
+gradient :: The direction in which a function rises fastest.
+gradient accumulation :: Adding up the gradients of several small batches before one step.
+gradient checkpointing :: Forgetting intermediate results and computing them again when needed. Saves memory, costs time.
+gradient clipping :: Shortening a gradient that is too long.
+gradient descent :: Taking small steps downhill.
+graph neural network, graph neural networks :: A network in which the nodes of a graph exchange messages with their neighbours.
+hallucination :: A fluent statement of a language model that isn't true.
+Hessian :: The matrix of all second derivatives. It describes the curvature.
+hook, hooks :: A function of yours that PyTorch calls at a certain moment.
+hyperparameter, hyperparameters :: A setting that you choose before the training, such as the learning rate.
+hypothesis test :: Asking whether chance alone would explain what you see.
+implicit bias :: The preference of the training method for certain solutions, although nobody asked for it.
+in-place operation, in-place operations :: Changing a tensor's memory instead of creating a new one.
+independent :: Knowing one thing tells you nothing about the other.
+inductive bias :: What a model assumes before it has seen any data.
+inference :: Using a trained model.
+initialisation :: The random numbers with which the training begins.
+interpretability :: Being able to say why a model answers as it does.
+intersection over union, IoU :: How well two boxes agree: shared area divided by total area.
+Jacobian :: The table of all first derivatives of several outputs.
+kernel, kernels :: A function that says how similar two inputs are.
+KL divergence :: How much one distribution differs from another, measured in surprise. It isn't symmetric.
+KV cache :: Remembered keys and values, so that a language model doesn't repeat its work for each new token.
+Lagrange multiplier, Lagrange multipliers :: The price of a constraint.
+language model, language models :: A model that predicts the next piece of a text.
+latent variable, latent variables :: Something that explains the data but was never observed.
+leaf tensor, leaf tensors :: A tensor that wasn't computed from others. This is where gradients are stored.
+learning curve, learning curves :: The error drawn against the amount of data or training.
+learning rate :: The length of the training step.
+least squares :: Choosing the line for which the sum of the squared errors is smallest.
+likelihood :: How probable the observed data are under a model.
+linear regression :: Predicting a number as a weighted sum of the inputs.
+log-likelihood :: The logarithm of the probability that the model gives to the data.
+logistic regression :: A weighted sum, squeezed into a probability.
+LoRA :: Fine-tuning a large model by learning only small additional matrices.
+loss function, loss :: The number that says how wrong a prediction is.
+Markov chain Monte Carlo, MCMC :: A random walk that visits places in proportion to their probability.
+Markov decision process :: States, actions, rewards, and rules for what comes next.
+masked modelling :: Hiding a part of the input and learning to fill it in.
+matrix factorisation :: Writing a large table as the product of two thin ones.
+matrix product :: Rows times columns, added up. The work of nearly all layers.
+maximum likelihood :: Choosing the parameters under which the data are most probable.
+mel spectrogram :: A picture of sound over time, with the pitch divided up as we hear it.
+message passing :: Nodes collect information from their neighbours, combine it, and repeat.
+mode collapse :: A generator that makes the same thing again and again.
+molecular dynamics :: Following atoms through time by computing the forces on them.
+momentum :: Letting the step keep a part of its previous direction.
+Monte Carlo method, Monte Carlo :: Calculating with random samples.
+mutual information :: How much you learn about one thing by knowing the other.
+neural network, neural networks :: Layers of weighted sums with a bend after each one.
+neural operator, neural operators :: A network that maps a whole function to another one, such as a starting temperature to a later one.
+nn.Module :: The base class of all layers and models in PyTorch.
+non-maximum suppression, NMS :: Keeping the best of several overlapping boxes.
+norm :: The length of a vector, measured in one of several ways.
+normalisation layer, normalisation layers :: A layer that brings its inputs back to a standard size.
+normalising flow, normalising flows :: A reversible network that reshapes a bell curve into the data distribution.
+numerical stability :: Whether small rounding errors stay small.
+ONNX :: A file format for models that many programs can run.
+optimizer, optimiser :: The rule that turns gradients into steps.
+orthogonal :: At a right angle.
+overfitting :: Learning the noise together with the pattern.
+padding :: Filling up with zeros so that everything has the same length.
+parameter group, parameter groups :: Parameters that share the same optimizer settings.
+partial differential equation, PDE :: An equation about how something changes in space and time.
+physics-informed neural network, PINN :: A network that is punished when it violates an equation.
+policy :: The rule that chooses an action in each situation.
+policy gradient :: Improving a policy by making actions with good results more probable.
+positional encoding :: Numbers that tell a transformer where in the sequence an element stands.
+posterior :: The belief after seeing the data.
+PPO :: A policy-gradient method that forbids steps that are too large.
+precision :: The share of the alarms that are right.
+principal component analysis, PCA :: Finding the directions in which the data vary most.
+prior :: The belief before seeing the data.
+profiler :: A tool that shows where the time goes.
+projection :: The shadow of a vector on a line or a plane.
+pruning :: Removing weights that hardly matter.
+Q-learning :: Learning how good each action is, from what happens afterwards.
+quantization :: Storing weights with fewer bits, often 8 or 4.
+random seed, seed :: The starting number of a random generator. The same seed gives the same "chance".
+random variable, random variables :: A number whose value depends on chance.
+recall :: The share of the real cases that were found.
+receptive field :: The part of the input that one output can see.
+recommender system :: A program that guesses what you will like.
+recurrent network, recurrent networks :: A network with a memory that is updated at each step.
+regularisation :: Anything that keeps a model from fitting the noise.
+reinforcement learning :: Learning from rewards by trial and error.
+reparameterisation trick :: Moving the randomness out of the way, so that gradients can pass.
+replay buffer :: A store of past experiences from which an agent learns again and again.
+reproducibility :: Getting the same result again.
+residual connection, residual connections :: A shortcut that adds the input of a layer to its output.
+retrieval :: Finding the documents that fit a question.
+reward hacking :: Getting a high score in a way that nobody intended.
+ridge regression :: Linear regression with a penalty on large weights.
+ROC curve :: Hits drawn against false alarms, for all thresholds.
+sample complexity :: How many examples are needed to learn something.
+scaling law, scaling laws :: How the error falls when model, data and computing time grow.
+score function :: The direction in which the data become more probable.
+segmentation :: Giving every pixel a class.
+self-supervised learning :: Making exercises out of the data itself, without labels.
+serving :: Answering requests with a model, day and night.
+SHAP, Shapley value, Shapley values :: Dividing a prediction fairly among the inputs.
+sigmoid :: The S-shaped curve that maps any number to a value between 0 and 1.
+singular value decomposition, SVD :: Writing any matrix as a rotation, a stretching and another rotation.
+softmax :: Turning a list of numbers into probabilities.
+sparse, sparsity :: Mostly zeros.
+spline, splines :: A smooth curve made of pieces.
+state_dict :: A dictionary with all the parameters and buffers of a model.
+stationary distribution :: The distribution that a random walk settles into.
+stochastic gradient descent, SGD :: Gradient descent with a small random part of the data in each step.
+stream, streams :: A queue of work for the graphics card.
+stride, strides :: How many places in memory you jump to reach the next element along an axis. In a convolution: how far the filter moves.
+superposition :: More concepts than neurons, stored as directions that overlap a little.
+supervised learning :: Learning from examples with the right answers.
+symmetry :: Something can be changed, and the answer stays the same.
+teacher forcing :: Feeding the right previous word during training instead of the model's own guess.
+tensor parallelism :: Splitting single layers over several devices.
+tensor, tensors :: An array of numbers with any number of axes.
+tight-binding model :: A small matrix that describes how electrons hop between atoms.
+token, tokens :: A piece of text, often a part of a word.
+tokenizer :: The program that cuts text into tokens.
+torch.compile :: A command that turns your model into faster code.
+torch.export :: Capturing a model as a complete graph without Python.
+transfer learning :: Using what was learned on one task for another one.
+transformer, transformers :: A network made of attention and small feed-forward layers.
+U-Net :: A network that shrinks a picture, grows it again, and keeps the details through shortcuts.
+uncertainty :: How much we don't know.
+underfitting :: The model is too simple to see the pattern.
+universal approximation :: A wide enough network can imitate any continuous function.
+validation set :: The part of the data for choosing settings, separate from the final test.
+vanishing gradient, vanishing gradients :: The learning signal becomes weaker with every layer or time step until nothing is left.
+variational inference :: Replacing a difficult distribution by the closest simple one.
+variational Monte Carlo :: Calculating the energy of a quantum state with random samples and lowering it.
+vectorisation :: Doing the same operation on a whole array at once instead of in a loop.
+vector–Jacobian product, VJP :: What backpropagation really computes: a gradient passed back through one operation.
+view, views :: Another way of looking at the same memory.
+vmap :: Turning a function for one example into one for a whole batch.
+wave function :: The complete description of a quantum state.
+weight decay :: Shrinking all the weights a little in each step.
+wrapper :: A thin layer around something, with a different interface.

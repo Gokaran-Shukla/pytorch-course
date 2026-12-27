@@ -1,0 +1,443 @@
+@ 01
+plain: PyTorch is a calculator for large tables of numbers that also remembers how it calculated. From this memory it can tell you which number to turn, and in which direction, to make the result better.
+can: install PyTorch and check that it works
+can: train a small model from the first line to the last
+can: find your way in the documentation
+words: tensor, autograd, gradient descent, nn.Module, device, eager execution, random seed
+all: Tensors, automatic derivatives and a training loop. The rest is built on these three.
+dlwpt | explains why PyTorch looks the way it does, and gives a tour of the whole ecosystem.
+fastbook | trains a working model in the first hour and explains it afterwards.
+pocket | keeps installation and first steps to a few pages.
+pointer | is the quickest way through set-up and first model.
+docs | has the official installation page. It's the only source that is always up to date.
+differ: Howard and Gugger start with results, most others with tensors. If you lose patience with foundations, begin with their book and come back.
+@ 02
+plain: A tensor is a box of numbers with a shape, a type and a place where it lives. Most errors of beginners come from getting one of the three wrong.
+can: create tensors in every usual way
+can: predict shape, type and device of a result
+can: move data between NumPy and PyTorch safely
+words: tensor, dtype, device, broadcasting, view
+all: Print `shape`, `dtype` and `device` before you ask for help.
+dlwpt | takes a whole chapter for tensors, with the memory behind them.
+pocket | lists the functions in tables. Keep it beside the keyboard.
+d2l | teaches the operations together with the mathematics.
+pointer | shows the minimum that you need for images.
+differ: The older books use calls that have changed since, such as `torch.Tensor(...)` for data. Trust the current documentation.
+@ 03
+plain: The numbers of a tensor lie in memory in one long row. Shape and strides are only instructions for reading. That's why turning a matrix costs nothing, and why a change can appear in a second place.
+can: explain broadcasting and use it without loops
+can: say whether two tensors share memory
+can: select and collect with gather, scatter and einsum
+words: broadcasting, stride, view, in-place operation, gather, einsum
+all: Know when you copy and when you only look.
+dlwpt | draws storage, offset and stride better than anyone.
+d2l | warns early about in-place operations and memory.
+pocket | has the overview of indexing and combining.
+docs | contains the notes on broadcasting and on tensor views. Read them once completely.
+differ: Most books pass over `gather` and `einsum`. This chapter doesn't, because research code is full of them.
+@ 04
+plain: While you calculate, PyTorch lays a trail of breadcrumbs. `backward()` follows it home and tells each number on the way what its share of the result was.
+can: draw the graph of a calculation
+can: explain when gradients add up and when they disappear
+can: switch the recording off where it isn't needed
+words: autograd, computational graph, leaf tensor, backpropagation, vector–Jacobian product, chain rule
+all: Gradients accumulate. Set them to zero before each step.
+dlwpt | develops a training step by hand and replaces it piece by piece with autograd.
+fastbook | builds the backward pass from nothing.
+dl | gives the theory of backpropagation as an algorithm on graphs.
+udl | draws the backward pass step by step.
+raff | explains gradients with hardly any formulas.
+differ: Some books introduce autograd as magic, others derive it. Do the exercise by hand once. After that you may enjoy the magic.
+@ 05
+plain: Sometimes the slope isn't enough. You need the curvature, or the slope for each single example, or the derivative of something that PyTorch doesn't know. This chapter opens the toolbox.
+can: compute second derivatives and Jacobians efficiently
+can: write your own backward rule and test it
+can: trade computing time for memory
+words: Jacobian, Hessian, vmap, vector–Jacobian product, gradient checkpointing, automatic differentiation
+all: Test every backward rule of your own with `gradcheck`.
+docs | is the main source here: the notes on extending autograd and on `torch.func`.
+pocket | shows the shortest custom function.
+fastbook | writes forward and backward passes as small classes.
+dl | explains why second derivatives are expensive and how to avoid them.
+differ: The textbooks hardly touch on this subject. It's the border between using PyTorch and doing research with it.
+@ 06
+plain: A computer has only finitely many digits. Usually that doesn't matter. When it does, a training breaks off with NaN after three days.
+can: choose a number format and know its limits
+can: rewrite formulas so that they don't overflow
+can: solve linear systems, and use the FFT and random numbers correctly
+words: floating point, numerical stability, condition number, FFT, random seed, sparse
+all: Never compute the logarithm of a softmax in two steps.
+dl | has the short classic chapter on numerical computation.
+mlpt | shows the stable loss functions in use.
+docs | describes reproducibility and its limits.
+bekman | explains the 16-bit formats and what goes wrong with them in large trainings.
+differ: Books on machine learning mention this in passing. In scientific computing it's half of the work.
+@ 07
+plain: A model is a box with smaller boxes inside. Each one knows its own numbers. `nn.Module` keeps the list, so that nobody is forgotten when it comes to training, saving or moving.
+can: write modules that others can use
+can: tell parameters from buffers
+can: save, load and modify the weights of a model
+words: nn.Module, buffer, hook, state_dict, activation function, weight decay
+all: Define the parts in `__init__`, connect them in `forward`.
+d2l | gives modules a "Builders' Guide" of their own.
+mlpt | shows several ways of building the same model.
+fastbook | writes its own `Module` class to show what is inside.
+raff | explains fully connected networks with drawings.
+udl | explains what depth and width mean.
+differ: `nn.Sequential` is enough for the first half of most books. As soon as data flow in two branches you need a class.
+@ 08
+plain: The loss says how bad it is. The optimizer decides what to do about it. Two short lines of code, and most of what goes wrong in training happens here.
+can: derive a loss from an assumption about the noise
+can: write SGD, momentum and Adam yourself
+can: plan the learning rate over the whole training
+words: loss, cross-entropy, optimizer, momentum, learning rate, weight decay, gradient clipping, parameter group
+all: The learning rate is the most important number of all.
+udl | derives each loss from maximum likelihood, in one scheme.
+d2l | gives each optimizer its own section with an experiment.
+dl | explains why training is hard at all.
+fastbook | teaches the learning-rate finder and one-cycle training.
+raff | compares schedules and optimizers with honest curves.
+differ: Theory prefers SGD, practice AdamW. For most things take AdamW with warm-up. For images it's worth testing SGD.
+@ 09
+plain: A hungry graphics card is an expensive heater. This chapter is about the kitchen that feeds it: fetch, prepare, serve in portions, and never let it wait.
+can: write a Dataset for your own data
+can: pack examples of different length into a batch
+can: find out whether loading is the bottleneck
+words: Dataset, DataLoader, collate function, batch, padding
+all: Prepare the data once, and do the random part while loading.
+dlwpt | builds a data set from real medical files, with all the trouble that comes with them.
+mlpt | explains `Dataset` and `DataLoader` with small examples.
+pocket | has the short version.
+fastbook | shows how transforms are chained and undone.
+docs | describes the worker processes and their pitfalls.
+differ: Tutorials use ready-made data sets. The book by Stevens and others is the exception, and so the most useful one here.
+@ 10
+plain: Training is a loop of five lines. What separates a toy from research is everything around it: measuring, saving, stopping at the right moment, and being able to repeat it.
+can: write a training loop that survives a crash
+can: measure without fooling yourself
+can: report a final result once, and honestly
+words: epoch, validation set, checkpoint, early stopping, gradient accumulation, reproducibility, overfitting
+all: `model.train()`, `model.eval()`, and `no_grad()` for measuring.
+dlwpt | grows a loop from a sketch into a program with logging and metrics.
+fastbook | builds a trainer with callbacks.
+mlpt | explains validation and tuning properly.
+pocket | shows the skeleton.
+bekman | tells what happens when a training runs for weeks.
+differ: Lightning and similar tools write the loop for you. Write it yourself first, and you'll know what to ask of them.
+@ 11
+plain: Whisper a message along a chain of fifty people. If each one speaks a little softer, nothing arrives. If each one speaks louder, there's shouting at the end. Good starting weights and normalisation keep the volume right.
+can: derive the right size of the starting weights
+can: choose between the normalisation layers
+can: fight overfitting in the right order
+words: initialisation, normalisation layer, dropout, weight decay, exponential moving average, regularisation, vanishing gradient
+all: Keep the signal at a constant size in both directions.
+udl | derives the He initialisation in the clearest way.
+raff | shows with experiments what each normalisation does.
+d2l | treats dropout and weight decay with code from scratch.
+dl | is the reference for regularisation.
+fastbook | collects the augmentations that work.
+differ: Batch normalisation for images, layer normalisation for sequences. The reasons are still debated, the habit isn't.
+@ 12
+plain: A program with a bug usually crashes. A network with a bug trains happily and is a little worse than it should be. You need a method to find such bugs.
+can: test a new model in ten minutes
+can: hunt NaN values and dead gradients
+can: measure where time and memory go
+words: profiler, hook, anomaly mode, vanishing gradient, overfitting
+all: First make the model learn a single batch by heart.
+pointer | has a whole chapter on hooks, TensorBoard and flame graphs.
+dl | gives the general strategy for improving a system.
+dlwpt | shows a real search for the reason why a model "works" and is useless.
+bekman | is the source for errors on clusters: hanging processes, memory, broken hardware.
+differ: Hardly any book treats silent bugs. This chapter has a catalogue of them. Read it *before* you need it.
+@ 13
+plain: Move a small stencil over the picture and note where it fits. A first layer finds edges, a second one corners, a tenth one faces.
+can: calculate the output size and the receptive field
+can: build and train a residual network
+can: see what the network looks at
+words: convolution, receptive field, stride, padding, residual connection, transfer learning, equivariance
+all: Small filters, many layers, shortcuts.
+d2l | goes from LeNet to ResNet, each with code.
+udl | has the best drawings of strides, channels and residual blocks.
+raff | explains convolution as a search for patterns.
+mlpt | trains a complete classifier.
+fastbook | shows heat maps of what the model sees.
+mcv | is a large collection of applications.
+differ: Books before 2021 end with ResNet. Vision transformers are in Chapter 15. With few data, convolutions are still the first choice.
+@ 14
+plain: Read a sentence word by word and keep a small notebook. After each word you may cross something out and add something. That's a recurrent network, and the LSTM is the one with good rules for crossing out.
+can: use the recurrent layers with all their options
+can: handle sequences of different length
+can: forecast a time series and compare with a simple baseline
+words: recurrent network, vanishing gradient, padding, teacher forcing
+all: Gates keep the gradient alive.
+d2l | writes RNN, LSTM and GRU from scratch.
+raff | is especially good on batches with sequences of different length.
+nlpr | uses them for names, sentences and translation, in clean code.
+dl | analyses why long dependencies are difficult.
+mlpt | trains two complete examples on text.
+differ: Attention has replaced recurrence for text. For streams, small devices and some physical series it is still useful.
+@ 15
+plain: Every word asks the others: "who of you matters for my meaning?" It collects the answers, weighted by how well they fit. All words do this at the same time, and that's why it is fast on graphics cards.
+can: write multi-head attention and check it against PyTorch
+can: use masks without mixing up their conventions
+can: apply transformers to images and sets
+words: attention, transformer, softmax, positional encoding, embedding, token
+all: Queries, keys, values, and a division by the square root of the dimension.
+udl | is the clearest explanation in print.
+llm | builds it up in four steps, from a toy without weights to the full layer.
+d2l | derives attention from weighted averages.
+raff | explains why attention helps, before the transformer appears.
+nlpt | connects the parts with the names used in the libraries.
+differ: The masks: in one function `True` means "may look", in another "must not look". The books silently use one of them. Section 15.3 compares both.
+@ 16
+plain: Guess the next letter. If you guess well enough, you must have understood something about spelling, grammar and in the end the world. This chapter builds the guesser.
+can: write a tokenizer and a GPT
+can: train it and let it write
+can: speed up the generation with a cache
+words: language model, token, tokenizer, autoregressive, KV cache, embedding, scaling law
+all: The text shifted by one place is the label.
+llm | is the book for exactly this chapter: one GPT, from text to instructions.
+nlpt | trains a model for code and explains the ways of decoding.
+fastbook | arrives at a language model from the recurrent side.
+gdl | shows small transformers that write.
+bekman | explains what changes when the model has billions of weights.
+differ: Raschka writes everything himself, Tunstall and others use the library. First understand, then use the library.
+@ 17
+plain: A molecule, a power grid, a circle of friends: points with connections. Each point asks its neighbours for news, sums it up, and passes it on.
+can: write message passing with a few tensor operations
+can: batch graphs of different size
+can: compute forces from a learned energy
+words: graph neural network, message passing, gather, equivariance, embedding
+all: Collect, combine, repeat, and don't depend on the order.
+grl | gives the theory on few pages.
+udl | adds pictures and practical tricks.
+mlpt | writes a graph layer and a batch of graphs in plain PyTorch.
+dmol | uses them for molecules, and explains rotations.
+d2l | supplies the attention that graph attention networks reuse.
+differ: PyTorch Geometric hides the indexing, this chapter shows it. After that the library is easy to use.
+@ 18
+plain: Describe a face in ten numbers, and draw it again from them. To do this well, the ten numbers must be the right ones. An autoencoder finds them, and the variational one also makes the space between them meaningful.
+can: build and train a VAE
+can: recognise and cure a collapsed latent space
+can: use discrete codes
+words: autoencoder, latent variable, ELBO, reparameterisation trick, KL divergence
+all: Reconstruct well and keep the code simple. The loss is the sum of both.
+udl | derives the lower bound step by step.
+gdl | makes it visible with faces and arithmetic in latent space.
+pml2 | lists the variants and what they are good for.
+raff | explains denoising and self-supervision as neighbours of the idea.
+dl | gives the older theory of autoencoders.
+differ: Foster shows pictures, Prince and Murphy probabilities. You need both to understand why a VAE is blurred.
+@ 19
+plain: A forger and a detective train against each other until the forgeries are perfect. That's a GAN. A flow is more polite: it kneads a simple cloud of points into the shape of the data, and every step can be undone.
+can: train a GAN without the usual mistakes
+can: recognise mode collapse
+can: compute exact probabilities with a flow
+words: generative model, mode collapse, normalising flow, Jacobian, likelihood
+all: GANs are sharp and unstable, flows exact and constrained.
+gdl | covers both, with many examples.
+udl | explains the objective and why it's hard to train.
+raff | builds from the first GAN to the Wasserstein version.
+mlpt | trains a deep convolutional GAN.
+pml2 | is thorough on flows.
+differ: Diffusion has replaced GANs for most images. For speed in a single step, and for exact densities in physics, GANs and flows remain.
+@ 20
+plain: Add a little noise to a picture, again and again, until only snow is left. Then teach a network to take a little noise away. Start with pure snow, let it work, and a new picture appears.
+can: derive and train a diffusion model
+can: choose a fast sampler
+can: steer the result with a condition
+words: diffusion model, score function, flow matching, U-Net, generative model
+all: The hard problem is cut into many easy ones.
+udl | has the best derivation in a book.
+pml2 | connects scores, stochastic equations and flows.
+gdl | trains a model on flowers and explains the schedule.
+mcv | uses finished models for pictures.
+differ: Three languages for the same thing: noise prediction, score, velocity. Section 20.2 has the dictionary.
+@ 21
+plain: Nobody has time to label a million pictures. But one can cover a part of a picture and ask what is behind it. The answer is in the picture itself.
+can: train a representation without labels
+can: judge it fairly
+can: adapt a large model with little memory
+words: self-supervised learning, contrastive learning, masked modelling, fine-tuning, LoRA, transfer learning
+all: Pre-train on much, adapt on little.
+nlpt | is the practical book for adapting transformers, also with few labels.
+llm | adapts its own GPT for classification and for instructions.
+raff | explains transfer learning, and what to freeze.
+fastbook | teaches gradual unfreezing and different learning rates for the layers.
+d2l | covers pre-training for text.
+differ: Freeze, adapt with LoRA or train everything? With little data the first two, with much data the last one. Test it.
+@ 22
+plain: Nobody tells the agent what is right. It tries something, sometimes gets a reward, and has to find out which of its many steps deserved it.
+can: write an environment and an agent without a library
+can: explain DQN, policy gradients and PPO
+can: judge results that vary strongly from run to run
+words: reinforcement learning, policy, policy gradient, Q-learning, replay buffer, PPO, exploration
+all: Always show several random seeds.
+lapan | is the most complete collection of agents in PyTorch.
+udl | explains the ideas compactly.
+d2l | starts with value iteration on a small grid.
+mlpt | writes Q-learning and DQN for beginners.
+gdl | shows agents that learn inside their own dream.
+differ: Lapan writes programs, Prince formulas. The founders' book by Sutton and Barto is the best source for the ideas themselves.
+@ 23
+plain: Your model needs a day. Is it calculating, waiting for data, or copying? Look before you improve anything, since the bottleneck is hardly ever where you expect it.
+can: measure correctly on a graphics card
+can: use compilation and mixed precision
+can: reduce the memory that a training needs
+words: profiler, torch.compile, automatic mixed precision, CUDA, stream, gradient checkpointing
+all: Measure, change one thing, measure again.
+docs | has the tuning guide and the notes on CUDA semantics.
+bekman | gives numbers for real machines.
+pocket | lists the possibilities on a few pages.
+d2l | explains the hardware behind it.
+differ: `torch.compile` appeared in 2023, after most of the books. Their advice on writing scripts for TorchScript is out of date.
+@ 24
+plain: Eight cooks can peel eight times as many potatoes. For a soup they have to agree on the salt. Parallel training is mostly about agreeing quickly.
+can: explain the collective operations
+can: train on several devices, and start the job on a cluster
+can: choose between splitting data, layers and tensors
+words: data parallelism, collective communication, DistributedDataParallel, FSDP, tensor parallelism, checkpoint
+all: Begin with DDP. Everything else is for models that don't fit.
+bekman | is the best source for clusters, SLURM and failures.
+docs | has the tutorials for DDP and FSDP.
+d2l | builds data parallelism by hand.
+nlpt | trains a model on several cards with a library.
+pocket | shows the calls.
+differ: The books stop at one machine. For many machines the open book by Bekman and the documentation are practically alone.
+@ 25
+plain: PyTorch knows two thousand operations. If yours is missing, or too slow in Python, write it in C++ or for the graphics card and register it, so that autograd and the compiler accept it.
+can: decide whether an operator of your own is worth it
+can: register it so that everything works with it
+can: write a C++ and a CUDA kernel
+words: custom operator, dispatcher, CUDA, autograd, vectorisation
+all: First try to say it with existing operations.
+docs | is the source: the guide to custom operators.
+dlwpt | explains how PyTorch is built, from Python down to C++.
+pocket | shows custom layers and functions in Python.
+bekman | helps with the tools around compilers and drivers.
+differ: Older books describe `torch.utils.ffi` or early extension methods. These have disappeared. Use the API from section 25.3.
+@ 26
+plain: The model works on your computer. Now it should run on a server, a phone or a machine without Python, answer quickly, and never surprise anybody.
+can: export a model and check that it's still the same
+can: make it smaller with quantization and pruning
+can: serve it, and watch it
+words: torch.export, ONNX, quantization, pruning, serving, inference
+all: Compare the exported model with the original, number by number.
+dlwpt | ends with a chapter on servers, C++ and mobile phones.
+pointer | puts a model behind a web address, in a container.
+nlpt | makes a transformer four times faster, and measures each step.
+fastbook | makes a small app out of a notebook.
+pocket | lists the ways.
+differ: TorchScript, taught in most of the books, is now the old way. The new one is `torch.export`. The principles of testing haven't changed.
+@ 27
+plain: Instead of dividing space into a grid, let a network be the solution of the equation, and punish it wherever the equation is violated. It's elegant, not always better, and this chapter says when.
+can: solve a differential equation with a network
+can: find unknown constants from measurements
+can: train a network that maps functions to functions
+words: physics-informed neural network, partial differential equation, neural operator, autograd
+all: Check against a classical solver before you believe it.
+docs | explains the higher derivatives that this needs.
+udl | explains the networks and their training.
+dl | explains why badly scaled losses are hard to optimise.
+dmol | shows how knowledge from science enters a network.
+differ: None of the general books covers this. The honest comparison of section 27.12 is missing from many papers, too.
+@ 28
+plain: Atoms move because forces act on them. Quantum mechanics gives the forces exactly but slowly. A network learns them and is a thousand times faster, as long as it isn't asked about something it has never seen.
+can: train a network on energies and forces
+can: run a simulation with it and check that energy is conserved
+can: notice when the model leaves its territory
+words: molecular dynamics, equivariance, autograd, message passing, uncertainty
+all: Forces must be the exact derivative of the energy.
+dmol | is the only book here on this subject, with rotations explained slowly.
+grl | covers the message passing.
+udl | covers graph networks.
+pml2 | covers uncertainty and active learning.
+differ: Computer science cares about the average error, physics about the simulation. A small error doesn't guarantee a stable simulation. Test both.
+@ 29
+plain: A program that simulates physics can be differentiated like a network. Then you can ask: "which material would give this result?" and simply follow the slope.
+can: find a ground state with a network and random samples
+can: compute topological invariants with autograd
+can: fit a model of electrons to data
+words: wave function, variational Monte Carlo, tight-binding model, autograd, eigenvalue
+all: Test on a small system that you can solve exactly.
+docs | explains gradients through eigenvalue problems, and when they fail.
+dl | introduces the energy-based models from which neural quantum states grew.
+pml2 | explains sampling and natural gradients.
+dmol | shows related uses in chemistry.
+differ: The books don't treat quantum states. This chapter builds on original papers, and checks everything with exact diagonalisation.
+@ 30
+plain: "I am 90 % sure" should be right nine times out of ten. Networks are often too sure of themselves. Here you learn to measure that, and to correct it.
+can: measure calibration and repair it in one line
+can: get uncertainties from ensembles and from dropout
+can: build sets with a guaranteed coverage
+words: uncertainty, calibration, ensemble, conformal prediction, Gaussian process, Bayesian inference
+all: If you do only one thing, train five models and average.
+pml2 | is the reference for everything in this chapter.
+d2l | has a hands-on introduction to Gaussian processes.
+dl | explains sampling.
+fastbook | shows how to look at the most uncertain cases.
+differ: Bayesian methods are beautiful, ensembles win most comparisons. Conformal prediction works on top of either.
+@ 31
+plain: A paper is a recipe, and half of the ingredients are missing. This chapter is about cooking it anyway, tidying the kitchen, and writing down your own recipe so that others succeed.
+can: reproduce a paper systematically
+can: organise experiments so that nothing is lost
+can: judge whether a difference is real
+words: baseline, reproducibility, hyperparameter, random seed, confidence interval, benchmark
+all: One change at a time, several seeds, and everything recorded.
+dl | has the classic chapter on practical methodology.
+raff | explains hyperparameter search.
+d2l | covers modern search with early stopping.
+bekman | describes how large teams keep their experiments under control.
+udl | shows how open some basic questions still are.
+differ: Books show the experiment that worked. Papers do, too. Keep your failures: they're most of what you'll learn.
+@ 32
+plain: Now everything comes together. Twelve projects, each with a goal that can be missed, milestones, and a sketch of a solution.
+can: plan a project of several weeks
+can: combine models, data and evaluation
+can: finish, and write it up
+words: baseline, checkpoint, reproducibility, benchmark
+all: Get a complete, bad version running first. Then improve it.
+dlwpt | devotes half of the book to one single project. It's the best model for how such work really goes.
+llm | is itself one long project.
+fastbook | encourages you to start before you feel ready.
+bekman | helps when the project becomes large.
+differ: Stevens and others show the detours, most others only the result. Learn from the detours.
+@ 33
+plain: "There's a dog in this picture" is one answer. "Here, here and here" is harder, because nobody knows in advance how many there will be. So the network looks everywhere and learns to say "nothing here" almost everywhere.
+can: train a detector on a laptop
+can: measure it with average precision
+can: choose the right loss for small objects
+words: bounding box, intersection over union, non-maximum suppression, average precision, segmentation, U-Net
+all: Many candidates, one responsible for each object, and a loss that isn't drowned by the empty ones.
+raff | builds a detector step by step, with anchors.
+d2l | explains anchors, single-shot detectors and segmentation.
+mcv | is the most extensive, from R-CNN to transformers.
+dlwpt | uses segmentation to find nodules in the lung, with very few positive pixels.
+fastbook | shows points and masks as small changes to a classifier.
+differ: The books begin with anchors, for historical reasons. This chapter begins with centres, because they need fewer rules.
+@ 34
+plain: A table row is no picture, but it can be fed to a network once every column has become a few numbers. Do the same with people and films, and the product of the two tells who will like what.
+can: use categories and numbers in a network
+can: build a recommender from clicks
+can: correct for popularity
+words: embedding, recommender system, matrix factorisation, contrastive learning, overfitting, baseline
+all: Give everything a vector, and learn the vectors.
+fastbook | has two excellent chapters: one on recommenders, one on tables, with an honest comparison to random forests.
+d2l | covers recommenders in full, from factorisation to deep models.
+mlpt | prepares tables properly.
+dlwpt | shows how to turn all kinds of data into tensors.
+nlpr | explains embeddings for words.
+differ: Books on deep learning like networks for tables, practitioners prefer boosted trees. Test both. It takes an hour.
+@ 35
+plain: Sound is a trembling of the air, sixteen thousand numbers a second. Turn it into a picture of pitches over time, and everything you know about images works for sound, with a few exceptions.
+can: make a spectrogram and know its limits
+can: recognise sounds in noise
+can: train a network that writes down what it hears
+words: mel spectrogram, Fourier transform, CTC, convolution, token
+all: Log-mel spectrograms are the common language of the field.
+pointer | is one of the few PyTorch books with a chapter on sound.
+gdl | generates music.
+nlpt | mentions speech recognition with transformers.
+docs | contains the audio tutorials.
+fastbook | shows how to treat other data as pictures.
+differ: Pointer classifies environmental sounds, others go for speech or music. The first ten minutes, from wave to spectrogram, are the same.

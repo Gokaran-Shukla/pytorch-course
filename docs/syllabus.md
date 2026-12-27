@@ -2,7 +2,7 @@
 
 Course website: [https://gokaran-shukla.github.io/pytorch-course/](https://gokaran-shukla.github.io/pytorch-course/)
 
-The course has 32 chapters in five parts and three appendices. Every chapter has a companion quiz of exactly 100 questions.
+The course has 35 chapters in six parts and three appendices. Each of Chapters 1 to 32 has a companion quiz of exactly 100 questions.
 
 ## Part I — Tensors and automatic differentiation
 
@@ -70,6 +70,16 @@ Physics-informed learning, neural operators, interatomic potentials, neural quan
 | [30. Uncertainty and Bayesian deep learning](chapters/30-uncertainty-bayesian.md) | MC dropout, deep ensembles, Laplace approximation, SWAG, calibration, conformal prediction, Bayesian NNs with variational inference | [100 questions](quizzes/30-uncertainty-bayesian-quiz.md) |
 | [31. Research engineering with PyTorch](chapters/31-research-engineering.md) | reimplementing papers, experiment configs, ablations & statistics, seeds, codebase layout, testing ML code, experiment tracking, writing up | [100 questions](quizzes/31-research-engineering-quiz.md) |
 | [32. Capstone projects](chapters/32-capstones.md) | 10–12 multi-week projects tying the course together (with milestones, evaluation and stretch goals) | [100 questions](quizzes/32-capstones-quiz.md) |
+
+## Part VI — More from the books
+
+These chapters fill the gaps that appeared when the course was compared, chapter by chapter, with twenty books and guides. They can be read in any order after Part III.
+
+| Ch. | Title | Core content |
+|---|---|---|
+| 33 | Object detection and segmentation | IoU, NMS, anchors and centres, focal loss, a detector from scratch, average precision, DETR matching, Dice loss |
+| 34 | Tables and recommendations | Embeddings for categories, periodic features, matrix factorisation, BPR, in-batch softmax with popularity correction, factorisation machines, retrieval and ranking |
+| 35 | Sound: from waves to words | Sampling and aliasing, STFT, mel filters, SpecAugment, classifiers on waves and spectrograms, CTC |
 
 ## Appendices
 

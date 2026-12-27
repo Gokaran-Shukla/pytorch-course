@@ -50,7 +50,15 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
 
+hooks:
+  - tools/mkbook.py
+
+extra_css:
+  - stylesheets/booklayer.css
+
 extra_javascript:
+  - javascripts/bl-glossary.js
+  - javascripts/booklayer.js
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
@@ -58,6 +66,8 @@ nav:
   - Home: index.md
   - Syllabus & learning paths: syllabus.md
   - How to use this course: how-to-use.md
+  - Twenty books, one course: book-map.md
+  - Glossary: glossary.md
   - "Part I — Tensors and automatic differentiation":
       - "1. Getting started with PyTorch": chapters/01-getting-started.md
       - "2. Tensors I: creation, dtypes, devices, shapes and indexing": chapters/02-tensors-basics.md
@@ -95,7 +105,11 @@ nav:
       - "30. Uncertainty and Bayesian deep learning": chapters/30-uncertainty-bayesian.md
       - "31. Research engineering with PyTorch": chapters/31-research-engineering.md
       - "32. Capstone projects": chapters/32-capstones.md
-  - "Quizzes (100 questions per chapter)":
+  - "Part VI — More from the books":
+      - "33. Object detection and segmentation": chapters/33-detection-segmentation.md
+      - "34. Tables and recommendations": chapters/34-tables-recommenders.md
+      - "35. Sound: from waves to words": chapters/35-sound.md
+  - "Quizzes (100 questions per chapter, 1–32)":
       - "All quizzes": quizzes/index.md
       - "Quiz 1 — Getting started with PyTorch": quizzes/01-getting-started-quiz.md
       - "Quiz 2 — Tensors I: creation, dtypes, devices, shapes and indexing": quizzes/02-tensors-basics-quiz.md
